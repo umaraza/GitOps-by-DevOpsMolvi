@@ -16,13 +16,18 @@ spec:
     spec:
       containers:
         - name: node-app
-          image: 304817156830.dkr.ecr.ap-southeast-2.amazonaws.com/dev/nodeimages:latest
+          image: ghcr.io/stefanprodan/podinfo:6.5.4
           ports:
-            - containerPort: 8080
+            - containerPort: 9898
+          env:
+            - name: PODINFO_UI_COLOR
+              value: "#2b6cb0"
+            - name: PODINFO_UI_MESSAGE
+              value: "Hello from GitOps on EKS"
           resources:
             limits:
               cpu: 500m
               memory: 512Mi
             requests:
-              cpu: 250m
-              memory: 256Mi
+              cpu: 100m
+              memory: 128Mi
