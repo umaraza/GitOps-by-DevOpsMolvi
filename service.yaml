@@ -1,16 +1,11 @@
-apiVersion: networking.k8s.io/v1
-kind: Ingress
+apiVersion: v1
+kind: Service
 metadata:
-  name: node-app-ingress
+  name: node-app
 spec:
-  ingressClassName: alb
-  rules:
-    - http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: node-app
-                port:
-                  number: 8080
+  selector:
+    app: node-app
+  ports:
+    - port: 8080
+      targetPort: 8080
+  type: ClusterIP
